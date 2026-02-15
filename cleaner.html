@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleaning Checklist</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            padding: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+        .date { color: #888; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .section { background: #fff; border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        .section h2 { font-size: 1.1rem; margin-bottom: 0.75rem; color: #555; border-bottom: 1px solid #eee; padding-bottom: 0.5rem; }
+        .item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.5rem 0; }
+        .item input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; cursor: pointer; accent-color: #4caf50; flex-shrink: 0; }
+        .item label { cursor: pointer; line-height: 1.4; }
+        .item.checked label { text-decoration: line-through; color: #aaa; }
+        .note { background: #fff8e1; border-left: 3px solid #ffc107; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 1rem; font-size: 0.9rem; color: #666; }
+        .note strong { color: #333; }
+        .conditional { background: #e3f2fd; border-left: 3px solid #2196f3; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 1rem; font-size: 0.9rem; color: #555; }
+        .progress-bar { background: #e0e0e0; border-radius: 20px; height: 10px; margin-bottom: 0.5rem; overflow: hidden; }
+        .progress-fill { background: #4caf50; height: 100%; border-radius: 20px; transition: width 0.3s; width: 0%; }
+        .progress-text { font-size: 0.85rem; color: #888; margin-bottom: 1.5rem; }
+        .reset-btn { display: block; width: 100%; padding: 0.85rem; background: #e53935; color: #fff; border: none; border-radius: 10px; font-size: 1rem; cursor: pointer; margin-top: 0.5rem; }
+        .reset-btn:hover { background: #c62828; }
+        .done-msg { text-align: center; padding: 1.5rem; background: #e8f5e9; border-radius: 10px; margin-bottom: 1rem; display: none; }
+        .done-msg h2 { color: #2e7d32; margin-bottom: 0.25rem; }
+    </style>
+</head>
+<body>
+    <h1>Cleaning Checklist</h1>
+    <p class="date" id="today"></p>
+
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <p class="progress-text"><span id="checked">0</span> / <span id="total">0</span> tasks done</p>
+
+    <div class="done-msg" id="doneMsg">
+        <h2>All done!</h2>
+        <p>Thank you for your hard work today.</p>
+    </div>
+
+    <div class="note">
+        <strong>Laundry notes:</strong> Clothes in the <strong>basket</strong> need to be <strong>ironed</strong>. Clothes in the <strong>white bin</strong> should <strong>NOT go in the dryer</strong> — hang dry only. Everything else can be washed and dried normally.
+    </div>
+
+    <div class="conditional" id="sheetsNote" style="display:none;">
+        <strong>This visit:</strong> Sheets are due for washing today (every 2 weeks).
+    </div>
+    <div class="conditional" id="windowsNote" style="display:none;">
+        <strong>This visit:</strong> Windows are due for cleaning today (monthly).
+    </div>
+
+    <div class="section">
+        <h2>Kitchen</h2>
+        <div class="item"><input type="checkbox" id="c1"><label for="c1">Wash all dishes in the sink</label></div>
+        <div class="item"><input type="checkbox" id="c2"><label for="c2">Empty and put away clean dishwasher items</label></div>
+        <div class="item"><input type="checkbox" id="c3"><label for="c3">Wipe down countertops and stovetop</label></div>
+        <div class="item"><input type="checkbox" id="c4"><label for="c4">Clean sink</label></div>
+        <div class="item"><input type="checkbox" id="c5"><label for="c5">Wipe cabinet fronts and appliance surfaces</label></div>
+        <div class="item"><input type="checkbox" id="c6"><label for="c6">Take out trash and replace bag</label></div>
+        <div class="item"><input type="checkbox" id="c7"><label for="c7">Sweep and mop kitchen floor</label></div>
+    </div>
+
+    <div class="section">
+        <h2>Bathroom</h2>
+        <div class="item"><input type="checkbox" id="c8"><label for="c8">Clean toilet (inside and outside)</label></div>
+        <div class="item"><input type="checkbox" id="c9"><label for="c9">Clean sink and mirror</label></div>
+        <div class="item"><input type="checkbox" id="c10"><label for="c10">Clean shower/tub</label></div>
+        <div class="item"><input type="checkbox" id="c11"><label for="c11">Wipe countertops and fixtures</label></div>
+        <div class="item"><input type="checkbox" id="c12"><label for="c12">Replace towels</label></div>
+        <div class="item"><input type="checkbox" id="c13"><label for="c13">Empty bathroom trash</label></div>
+        <div class="item"><input type="checkbox" id="c14"><label for="c14">Sweep and mop bathroom floor</label></div>
+    </div>
+
+    <div class="section">
+        <h2>Bedroom 1 (Master)</h2>
+        <div class="item"><input type="checkbox" id="c15"><label for="c15">Make the bed</label></div>
+        <div class="item"><input type="checkbox" id="c16"><label for="c16">Dust nightstands and surfaces</label></div>
+        <div class="item"><input type="checkbox" id="c17"><label for="c17">Vacuum / sweep floor</label></div>
+    </div>
+
+    <div class="section">
+        <h2>Bedroom 2</h2>
+        <div class="item"><input type="checkbox" id="c18"><label for="c18">Make the bed</label></div>
+        <div class="item"><input type="checkbox" id="c19"><label for="c19">Dust surfaces</label></div>
+        <div class="item"><input type="checkbox" id="c20"><label for="c20">Vacuum / sweep floor</label></div>
+    </div>
+
+    <div class="section">
+        <h2>Living Areas</h2>
+        <div class="item"><input type="checkbox" id="c21"><label for="c21">Dust all surfaces and shelves</label></div>
+        <div class="item"><input type="checkbox" id="c22"><label for="c22">Vacuum / sweep floors</label></div>
+        <div class="item"><input type="checkbox" id="c23"><label for="c23">Mop hard floors</label></div>
+        <div class="item"><input type="checkbox" id="c24"><label for="c24">Tidy cushions and throws</label></div>
+    </div>
+
+    <div class="section">
+        <h2>Laundry</h2>
+        <div class="item"><input type="checkbox" id="c25"><label for="c25">Iron clothes from the basket</label></div>
+        <div class="item"><input type="checkbox" id="c26"><label for="c26">Wash clothes (hang dry items from white bin)</label></div>
+    </div>
+
+    <div class="section" id="sheetsSection" style="display:none;">
+        <h2>Sheets (Every 2 Weeks)</h2>
+        <div class="item"><input type="checkbox" id="c27"><label for="c27">Strip and wash bed sheets (both bedrooms)</label></div>
+        <div class="item"><input type="checkbox" id="c28"><label for="c28">Put fresh sheets on beds</label></div>
+    </div>
+
+    <div class="section" id="windowsSection" style="display:none;">
+        <h2>Windows (Monthly)</h2>
+        <div class="item"><input type="checkbox" id="c29"><label for="c29">Clean all windows (inside)</label></div>
+        <div class="item"><input type="checkbox" id="c30"><label for="c30">Wipe window sills</label></div>
+    </div>
+
+    <button class="reset-btn" onclick="resetAll()">Reset Checklist</button>
+
+    <script>
+        const today = new Date();
+        document.getElementById('today').textContent = today.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        // Show sheets section every 2 weeks (even week numbers)
+        const weekNum = Math.floor((today - new Date(today.getFullYear(), 0, 1)) / 604800000);
+        if (weekNum % 2 === 0) {
+            document.getElementById('sheetsSection').style.display = '';
+            document.getElementById('sheetsNote').style.display = '';
+        }
+
+        // Show windows section once a month (first visit of the month — week 0 or 1)
+        const dayOfMonth = today.getDate();
+        if (dayOfMonth <= 14) {
+            document.getElementById('windowsSection').style.display = '';
+            document.getElementById('windowsNote').style.display = '';
+        }
+
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+        function updateProgress() {
+            const visible = [...checkboxes].filter(cb => cb.closest('.section').style.display !== 'none');
+            const done = visible.filter(cb => cb.checked).length;
+            document.getElementById('checked').textContent = done;
+            document.getElementById('total').textContent = visible.length;
+            document.getElementById('progressFill').style.width = (done / visible.length * 100) + '%';
+            document.getElementById('doneMsg').style.display = done === visible.length ? '' : 'none';
+        }
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', function () {
+                this.closest('.item').classList.toggle('checked', this.checked);
+                updateProgress();
+            });
+        });
+
+        function resetAll() {
+            if (!confirm('Reset all checkboxes?')) return;
+            checkboxes.forEach(cb => { cb.checked = false; cb.closest('.item').classList.remove('checked'); });
+            updateProgress();
+        }
+
+        updateProgress();
+    </script>
+</body>
+</html>
